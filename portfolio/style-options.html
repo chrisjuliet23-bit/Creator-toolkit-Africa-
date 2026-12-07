@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J Frames Style Options</title>
+<meta name="claude:search" content="Four animated homepage style options for J Frames, a video editor's portfolio for talking-head Reels, Shorts and motion graphics. Each option shows the animated J Frames wordmark, a hero headline, a phone playing a captioned talking-head clip and an editing timeline with a moving playhead. Compare the looks and pick one; like a website mood board or landing page concepts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a creator's showreel, confident and warm
+   IDEA an editing timeline: every option is a live "cut" with a playhead
+   PICTURE a phone playing a captioned talking-head clip above a moving timeline
+   COLOUR each option owns its palette; page shell is plain paper
+   TYPE Poppins shell; each option its own display face
+   LAYOUT intro band, then one full-width band per option: notes left, live mock right; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#121214);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b5b5b,#a9a7a0);--line:light-dark(#dcdad3,#2c2c30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.intro h1{font:700 clamp(32px,5vw,52px)/1.05 Poppins,sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.intro p{max-width:62ch;color:var(--mut);margin:0 0 8px}
+.intro .tip{font-size:14px}
+.opt{border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,3vw,48px);align-items:start}
+.notes h2{font:700 28px/1.1 Poppins,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.notes .letter{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;margin-bottom:12px}
+.notes p{margin:0 0 14px;color:var(--mut)}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.sw span{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.sw i{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:block}
+.fonts{font-size:14px;margin:0 0 14px}
+.fonts b{display:block;font-size:22px;line-height:1.2;color:var(--ink);font-weight:400}
+.best{font-size:14px;margin:0;padding-left:18px;color:var(--mut)}
+.replay{margin-top:16px;font:600 15px Poppins,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.replay:hover{background:var(--ink);color:var(--bg)}
+.replay:focus-visible{outline:3px solid #ff5a1f;outline-offset:3px}
+/* the mock site */
+.site{background:var(--sbg);color:var(--sink);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06),0 18px 40px -24px rgba(0,0,0,.45);font-family:var(--bf)}
+.bar{display:flex;gap:6px;padding:10px 14px;background:color-mix(in srgb,var(--sink) 8%,transparent)}
+.bar i{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--sink) 25%,transparent)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(16px,3vw,32px);flex-wrap:wrap}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:14px;flex-wrap:wrap}
+.nav li:last-child{color:var(--acc);font-weight:700}
+.logo{font:24px/1 var(--df);display:flex;align-items:baseline;gap:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,3vw,36px);padding:8px clamp(16px,3vw,32px) clamp(20px,3vw,32px);align-items:center}
+.word{font:var(--ws,clamp(52px,7.4vw,96px))/.9 var(--df);letter-spacing:-.02em;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:.12em}
+.word>span{white-space:nowrap}
+.word .ch{display:inline-block;opacity:0;transform:translateY(60%);animation:rise .7s cubic-bezier(.2,.9,.2,1.2) forwards}
+.word .f{font-style:var(--fs);color:var(--acc)}
+.cut{display:inline-block;width:.09em;height:.8em;background:var(--acc);transform:scaleY(0);animation:cut .5s .1s forwards;align-self:center}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes cut{to{transform:scaleY(1)}}
+.hero h3{font:600 clamp(20px,2.3vw,28px)/1.15 var(--bf);margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+.hero p{margin:0 0 16px;font-size:15px;opacity:.8;max-width:46ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.btn{font:700 14px var(--bf);padding:12px 18px;border-radius:var(--r);background:var(--acc);color:var(--aink);white-space:nowrap}
+.btn.o{background:transparent;color:var(--sink);box-shadow:inset 0 0 0 1.5px var(--sink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{padding:10px 12px;border-radius:12px;background:var(--card)}
+.stats b{display:block;font:24px/1.1 var(--df);white-space:nowrap}
+.stats span{font-size:12.5px;opacity:.75}
+.phone{width:min(100%,230px);margin:0 auto;aspect-ratio:9/16;border-radius:26px;padding:7px;background:#0d0d0f;position:relative}
+.screen{position:absolute;inset:7px;border-radius:20px;overflow:hidden;background:var(--scr)}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:8%;right:8%;bottom:7%;text-align:center;font:800 clamp(15px,1.7vw,19px)/1.15 var(--cf);color:#fff;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.cap span{display:inline-block;margin:0 .12em;transition:transform .15s,color .15s}
+.cap span.on{color:var(--capa);transform:scale(1.12)}
+.rec{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;font:600 11px var(--bf);color:#fff;background:rgba(0,0,0,.35);padding:4px 8px;border-radius:999px}
+.rec i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.tl{margin:0 clamp(16px,3vw,32px) clamp(16px,3vw,28px);padding:10px;border-radius:12px;background:var(--card);position:relative}
+.tl .row{display:flex;gap:3px;height:22px;margin-bottom:4px}
+.tl .row:last-child{margin:0;height:14px}
+.tl .c{border-radius:4px;background:var(--acc)}
+.tl .c.m{background:color-mix(in srgb,var(--sink) 30%,transparent)}
+.tl .c.w{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--sink) 45%,transparent) 0 2px,transparent 2px 4px)}
+.ph{position:absolute;top:4px;bottom:4px;left:10px;width:2px;background:var(--sink);animation:play 6s linear infinite}
+.ph::before{content:"";position:absolute;top:-3px;left:-5px;border:6px solid transparent;border-top-color:var(--sink)}
+@keyframes play{from{left:10px}to{left:calc(100% - 12px)}}
+.lift .stats div,.lift .tl{box-shadow:0 10px 24px -14px rgba(20,40,20,.45)}
+.foot{color:var(--mut);font-size:14px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.phone{width:min(70%,210px)}.nav ul{gap:12px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.word .ch,.cut{animation:none;opacity:1;transform:none}.ph{animation:none;left:40%}.rec i{animation:none}}
+</style>
+</head>
+<body>
+<header class="band intro"><div class="wrap">
+  <h1>J Frames: pick your homepage look</h1>
+  <p>Here are four looks for the top of your portfolio, the part clients see first. Each one has the animated J Frames name, your headline, a phone playing a captioned talking-head clip and an editing timeline that keeps moving.</p>
+  <p class="tip">Reply with a letter. You can also mix them, for example "A's fonts with C's colours". The clip, stats and words are sample placeholders until your videos and headshot go in.</p>
+</div></header>
+<main id="opts"></main>
+<footer class="band"><div class="wrap foot">Next: your 4 videos, your headshot, then the full site with Work, Before and after, Testimonials and Contact.</div></footer>
+<script>
+{
+const O=[
+ {k:'A',name:'Clean Paper',desc:'Paper white, black ink and one bright orange accent. Calm, premium and easy to read. The work does the talking.',best:['Coaches, founders, consultants','Clients who want "clean and professional"'],
+  v:{'--sbg':'#fbfaf7','--sink':'#111111','--acc':'#ff5a1f','--aink':'#ffffff','--card':'#f0eee8','--scr':'#e9e4da','--capa':'#ffd23f','--df':"'DM Serif Display',serif",'--bf':"Poppins,sans-serif",'--cf':"Poppins,sans-serif",'--fs':'italic','--r':'999px'},
+  sw:[['#fbfaf7','Paper'],['#111111','Ink'],['#ff5a1f','Orange']],fonts:['DM Serif Display','Poppins'],skin:['#c98d62','#2a2a2a','#ff5a1f']},
+ {k:'B',name:'Midnight Edit',desc:'A dark, cinematic edit-suite feel with a coral accent. It feels like stepping into your editing room.',best:['Tech, YouTubers, personal brands','Making motion graphics feel premium'],
+  v:{'--sbg':'#0f1014','--sink':'#f3f0ea','--acc':'#ff6b5b','--aink':'#0f1014','--card':'#1b1c22','--scr':'#23202b','--capa':'#ff6b5b','--df':"Anton,sans-serif",'--bf':"Figtree,sans-serif",'--cf':"Figtree,sans-serif",'--fs':'normal','--r':'10px'},
+  sw:[['#0f1014','Night'],['#f3f0ea','Bone'],['#ff6b5b','Coral']],fonts:['Anton','Figtree'],skin:['#8a5a3c','#3a3550','#ff6b5b']},
+ {k:'C',name:'Lagos Sunset',desc:'Warm sunset orange to deep magenta. Bold, energetic and full of emotion. People remember it.',best:['Lifestyle, beauty, creators','Standing out from grey editor sites'],
+  v:{'--sbg':'linear-gradient(160deg,#ff8a3d 0%,#f2456b 55%,#7a1d4f 100%)','--sink':'#ffffff','--acc':'#ffe14d','--aink':'#3a0d26','--card':'rgba(255,255,255,.16)','--scr':'#ffb36b','--capa':'#ffe14d','--df':"'Archivo Black',sans-serif",'--bf':"Figtree,sans-serif",'--cf':"'Archivo Black',sans-serif",'--fs':'normal','--r':'999px','--ws':'clamp(40px,5.6vw,72px)'},
+  sw:[['#ff8a3d','Sun'],['#f2456b','Rose'],['#7a1d4f','Plum'],['#ffe14d','Gold']],fonts:['Archivo Black','Figtree'],skin:['#6b3f2a','#7a1d4f','#ffe14d']},
+ {k:'D',name:'Sage Studio',desc:'Soft sage green with lifted, shadowed cards. Clean Paper\'s calm, but warmer and more personal.',best:['Wellness, faith, education creators','A friendly, approachable feel'],lift:1,
+  v:{'--sbg':'#dfe8dc','--sink':'#17271c','--acc':'#ff5a1f','--aink':'#ffffff','--card':'#f6f8f3','--scr':'#c9d8c4','--capa':'#ffd23f','--df':"'DM Serif Display',serif",'--bf':"Poppins,sans-serif",'--cf':"Poppins,sans-serif",'--fs':'italic','--r':'14px'},
+  sw:[['#dfe8dc','Sage'],['#17271c','Forest ink'],['#ff5a1f','Orange'],['#f6f8f3','Card']],fonts:['DM Serif Display','Poppins'],skin:['#b07a52','#17271c','#ff5a1f']}
+];
+const CAP=['Nobody','watched','my','videos','until','this','edit'];
+const word=()=>{let d=0,s='';const put=(t,c)=>{for(const ch of t){s+=`<span class="ch ${c||''}" style="animation-delay:${(d+=.07).toFixed(2)}s">${ch}</span>`}};put('J');s+='<span class="cut"></span>';s+='<span>';put('Frames','f');return s+'</span>'};
+const clips=r=>r.map(([w,c])=>`<i class="c ${c}" style="flex:${w}"></i>`).join('');
+const person=(sk)=>`<svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <rect width="90" height="160" fill="var(--scr)"/><circle cx="72" cy="30" r="26" fill="${sk[2]}" opacity=".35"/>
+ <path d="M8 160c2-34 16-50 37-50s35 16 37 50z" fill="${sk[1]}"/><path d="M38 100h14v14c0 4-14 4-14 0z" fill="${sk[0]}"/>
+ <ellipse cx="45" cy="78" rx="17" ry="21" fill="${sk[0]}"/><path d="M27 74c0-18 8-26 18-26s19 8 19 25c-6-9-20-10-37 1z" fill="#1d1410"/>
+ <path d="M38 89q7 5 14 0" stroke="#5a2a1a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+document.getElementById('opts').innerHTML=O.map((o,i)=>{
+ const st=Object.entries(o.v).map(([k,v])=>`${k}:${v}`).join(';');
+ return `<section class="band opt"><div class="wrap grid">
+ <div class="notes"><div class="letter">${o.k}</div><h2>${o.name}</h2><p>${o.desc}</p>
+  <div class="sw">${o.sw.map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>
+  <div class="fonts"><b style="font-family:${o.v['--df']}">${o.fonts[0]}</b>headings and the J Frames name, with ${o.fonts[1]} for everything else</div>
+  <ul class="best">${o.best.map(b=>`<li>${b}</li>`).join('')}</ul>
+  <button class="replay" type="button" id="re${o.k}" data-i="${i}">Replay animation</button></div>
+ <div class="site ${o.lift?'lift':''}" style="${st}" id="s${o.k}">
+  <div class="bar"><i></i><i></i><i></i></div>
+  <div class="nav"><div class="logo">J<span style="font-style:var(--fs);color:var(--acc)">Frames</span></div><ul><li>Work</li><li>Before and after</li><li>Reviews</li><li>Get a quote</li></ul></div>
+  <div class="hero"><div>
+   <div class="word">${word()}</div>
+   <h3>Talking-head videos people watch to the end.</h3>
+   <p>I edit Reels, Shorts and motion graphics for creators and brands, wherever they are in the world.</p>
+   <div class="btns"><span class="btn">Get a quote</span><span class="btn o">Watch my work</span></div>
+   <div class="stats"><div><b>3 yrs</b><span>editing</span></div><div><b>10+</b><span>clients</span></div><div><b>24–72h</b><span>per Reel</span></div></div>
+  </div>
+  <div><div class="phone"><div class="screen">${person(o.skin)}<div class="rec"><i></i>Sample clip</div><div class="cap" data-c>${CAP.map(w=>`<span>${w}</span>`).join('')}</div></div></div></div></div>
+  <div class="tl" aria-hidden="true"><div class="row">${clips([[3,''],[2,'m'],[4,''],[1.5,'m'],[3,'']])}</div><div class="row">${clips([[2,'m'],[5,''],[3,'m']])}</div><div class="row">${clips([[14,'w']])}</div><div class="ph"></div></div>
+ </div></div></section>`}).join('');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const caps=[...document.querySelectorAll('[data-c]')];
+let t=0;
+const tick=()=>{caps.forEach(c=>{const s=c.children;[...s].forEach((e,j)=>e.classList.toggle('on',j===t%s.length))});t++};
+tick();if(!still)setInterval(tick,420);
+document.querySelectorAll('.replay').forEach(b=>b.addEventListener('click',()=>{
+ const w=document.querySelector('#s'+O[b.dataset.i].k+' .word');w.innerHTML='';void w.offsetWidth;w.innerHTML=word();}));
+}
+</script>
+</body>
+</html>
