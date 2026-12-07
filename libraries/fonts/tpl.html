@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Font library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Archivo+Black&family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@1,6..96,600&family=DM+Serif+Display&family=Figtree:wght@400;600;800;900&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;600;800&family=Manrope:wght@400;600;800&family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@1,700&family=Poppins:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain and practical. IDEA: a type case: each pair set on his real frame. LAYOUT: rule, pair grid, single-font list. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101112);--ink:light-dark(#111214,#eef0f2);--mu:light-dark(#5d6168,#9aa0a8);--line:light-dark(#e6e7ea,#26282c);--pad:light-dark(#f4f5f7,#1a1c1f);--sel:#2747ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+.band{max-width:1300px;margin:0 auto;padding:clamp(28px,4vw,52px) max(4vw,14px)}
+h1{font:400 clamp(30px,5vw,48px)/1.05 "Archivo Black",sans-serif;margin:0 0 10px}h2{font:400 22px "Archivo Black",sans-serif;margin:36px 0 10px}
+.lead{color:var(--mu);max-width:74ch;margin:0}.lead b{color:var(--ink)}
+.rule{margin:16px 0 0;padding:14px 18px;background:var(--pad);border-radius:14px;font-size:14.5px;max-width:860px}.rule ol{margin:6px 0 0;padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--pad);border-radius:16px;padding:8px 8px 14px}
+.stg{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;container-type:inline-size;background:#000}
+.stg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45))}
+.cap{position:absolute;left:8%;right:8%;top:47%;text-align:center;color:#fff;filter:drop-shadow(0 0 3cqi rgba(0,0,0,.6))}
+.l1{font-weight:700;font-size:6.5cqi;letter-spacing:.08em}.l2{font-size:13cqi;line-height:1;background:linear-gradient(100deg,#b9832f,#f6d27a 40%,#fff6d6 50%,#f6d27a 60%,#b9832f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gfx{position:absolute;left:7%;right:7%;top:66%}
+.crd{border-radius:5cqi;padding:3.5cqi 5cqi;background:linear-gradient(135deg,rgba(26,26,30,.88),rgba(60,62,70,.82));border:1px solid rgba(255,255,255,.18);color:#fff;box-shadow:0 0 6cqi rgba(71,194,138,.35)}
+.crd small{display:block;font-size:3.2cqi;font-weight:700;letter-spacing:.14em;opacity:.8}.crd b{display:block;font-size:14cqi;line-height:1;color:#47c28a}.crd span{font-size:3.4cqi;opacity:.75}
+.meta{padding:10px 6px 0}.nm{font-weight:800;font-size:16px}.nm span{color:var(--sel);margin-right:6px}
+.pair{font-size:15px;margin-top:4px}.pair i{font-style:normal;color:var(--mu);font-size:12.5px}.meta p{margin:6px 0 0;font-size:13.5px;color:var(--mu)}.meta .nn{font-size:12.5px}
+.fr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.fs{font-size:clamp(24px,3.2vw,36px);line-height:1.1}.fr small{color:var(--mu)}
+@media (max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.fr{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:400px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main class="band">
+<h1>Font library</h1>
+<p class="lead">My font system: <b>one main font + one complementary font</b> per video, so nothing looks scattered. Each pair below is set on his real frame with a caption, a key word and a number card. All fonts are free Google Fonts.</p>
+<div class="rule"><b>How to use a pair</b><ol>
+<li><b>Main font:</b> captions, labels, cards, lists: about 90% of the text.</li>
+<li><b>Complementary font:</b> only key words, titles and hero numbers: one or two moments per scene.</li>
+<li>Never add a third font in the same video. Change weight or size instead.</li>
+<li>Quote the code ("F1") when you brief an edit.</li></ol></div>
+<h2>Pairs</h2>
+<div class="grid">%%CARDS%%</div>
+<h2>Single fonts</h2>
+<p class="lead">Every font in the library and the role it plays best.</p>
+%%ROWS%%
+</main></body></html>
