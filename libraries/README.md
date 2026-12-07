@@ -3,7 +3,7 @@
 | Library | What's in it | Live page (private to me) |
 |---|---|---|
 | Caption library | 15 caption styles for words on the chest while he talks (C1–C15) | https://claude.ai/artifact/PfS9d2DCaH6R5yi9EoK1nA |
-| Text animation library | 13 title, hook, name-tag and end-card animations (A1–A13) | https://claude.ai/artifact/GwGewUTuxfMEdoByHBJoDA |
+| Text animation library | 12 title, hook, name-tag and end-card animations (A1–A12) | https://claude.ai/artifact/GwGewUTuxfMEdoByHBJoDA |
 | Sound effects library | 42 soft sounds grouped by job, with play and save buttons | https://claude.ai/artifact/9RY4ny16pjELUEhLuDQhGh |
 | Motion templates (all 50) | Captions, titles, explainers, UI explainers, layouts (T1–T50) | https://claude.ai/artifact/P4RVyvBQqbQPi9BYLBWTLp |
 
