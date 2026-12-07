@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound effects library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, practical. IDEA: a sound shelf: press, listen, pick. LAYOUT: rules, then groups of rows. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101112);--ink:light-dark(#111214,#eef0f2);--mu:light-dark(#5d6168,#9aa0a8);--line:light-dark(#e6e7ea,#26282c);--pad:light-dark(#f4f5f7,#1a1c1f);--sel:#2747ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+.band{max-width:1100px;margin:0 auto;padding:clamp(28px,4vw,52px) max(4vw,14px)}
+h1{font:400 clamp(30px,5vw,48px)/1.05 "Archivo Black",sans-serif;margin:0 0 10px}h2{font:400 20px "Archivo Black",sans-serif;margin:30px 0 10px}
+.lead{color:var(--mu);max-width:72ch;margin:0}.lead b{color:var(--ink)}
+.rules{margin:18px 0 0;padding:14px 18px;background:var(--pad);border-radius:14px;font-size:14.5px}.rules ol{margin:6px 0 0;padding-left:20px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.it{display:flex;align-items:center;gap:12px;background:var(--pad);border-radius:14px;padding:10px 12px}
+.pb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:16px;cursor:pointer}
+.pb.on{background:var(--sel);color:#fff}.pb:focus-visible,.dl:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.tx{flex:1;min-width:0}.tx b{display:block}.tx span{display:block;font-size:14px}.tx small{color:var(--mu);font-size:12.5px}
+.dl{cursor:pointer;background:none;font-size:16px;flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--ink);text-decoration:none;border:1.5px solid var(--line)}
+</style></head><body><main class="band">
+<h1>Sound effects library</h1>
+<p class="lead">All <b>%%N%%</b> of my sounds in one place, already <b>soft, short and set low</b> so they sit under the voice. Press ▶ to listen and ↓ to save a sound to your device. They're grouped by job, with what each is for.</p>
+<div class="rules"><b>How to use them</b><ol>
+<li>Put them in the timeline at 0 dB. They're already turned down (peaks −20 to −12 dB).</li>
+<li>Place each sound 1–2 frames before the visual it belongs to.</li>
+<li>Leave about 1 in 4 graphics silent.</li>
+<li>Use slams and hard zoom hits at most 2–3 times per video.</li>
+<li>Licences: "Motion Array" and "Mountain Audio" sounds need your Motion Array subscription. Check the licence page for "Pixabay-style" files before using them in paid ads.</li></ol></div>
+%%ROWS%%
+</main>
+<script>
+{let ctx,cur,btn;const buf={};
+document.addEventListener('click',async e=>{const b=e.target.closest('.pb');if(!b)return;
+ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();
+ if(cur){try{cur.stop()}catch(_){}btn&&btn.classList.remove('on')}
+ if(btn===b&&b.classList.contains('was')){b.classList.remove('was');btn=null;return}
+ document.querySelectorAll('.pb.was').forEach(x=>x.classList.remove('was'));
+ const id=b.dataset.s;try{buf[id]=buf[id]||await fetch('sfx/'+id+'.mp3').then(r=>r.arrayBuffer()).then(a=>ctx.decodeAudioData(a));
+ const s=ctx.createBufferSource();s.buffer=buf[id];s.connect(ctx.destination);s.start();cur=s;btn=b;b.classList.add('on','was');s.onended=()=>{b.classList.remove('on','was')}}catch(err){b.textContent='!';b.title='This sound did not load'}});}
+
+(async()=>{let d=null;try{d=window.claude&&await window.claude.use('downloads')}catch(_){}if(!d)return;
+document.querySelectorAll('.dl').forEach(b=>{b.hidden=false;b.addEventListener('click',async()=>{try{const blob=await fetch('sfx/'+b.dataset.f+'.mp3').then(r=>r.blob());await d.save({filename:b.dataset.f+'.mp3',data:blob})}catch(e){b.title='Not saved'}})})})();
+</script></body></html>
