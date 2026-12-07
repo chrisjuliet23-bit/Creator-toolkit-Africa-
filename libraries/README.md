@@ -6,6 +6,7 @@
 | Text animation library | 12 title, hook, name-tag and end-card animations (A1–A12) | https://claude.ai/artifact/GwGewUTuxfMEdoByHBJoDA |
 | Sound effects library | 42 soft sounds grouped by job, with play and save buttons | https://claude.ai/artifact/9RY4ny16pjELUEhLuDQhGh |
 | Font library | 8 font pairs (main + complementary), F1–F8, set on his real frame | https://claude.ai/artifact/NNUHjjh8BSfdmZL6vCYJ2i |
+| Final render hub | Credit limit Reel final video + links to everything | https://claude.ai/artifact/HPKMLSjpj7REnbvtX2LmvB |
 | Motion templates (all 50) | Captions, titles, explainers, UI explainers, layouts (T1–T50) | https://claude.ai/artifact/P4RVyvBQqbQPi9BYLBWTLp |
 
 All templates come from the 8 reference videos. Every page has a shiny two-colour gradient switch (Gold, Peach, Blue-violet, Lime-teal, Hat red, Off) and a pop-up glow switch (Soft, Breathing, Off).
@@ -21,3 +22,6 @@ All templates come from the 8 reference videos. Every page has a shiny two-colou
 ## Sound notes
 - Sounds pack 2 (Sounds.zip, 16 files) has been added to the kit in `sfx-kit.md`.
 - Still missing: a real keyboard typing sound.
+
+## Skill
+- `.claude/skills/talking-head-motion-edit/`: the full workflow (intake, option rounds, house style, frame-accurate render, delivery). Claude Code loads it automatically in this repo.
