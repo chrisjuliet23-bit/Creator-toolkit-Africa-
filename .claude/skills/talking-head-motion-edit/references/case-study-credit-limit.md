@@ -20,6 +20,7 @@
 | 11 | Ending | Red-zone warning card with a red vignette. |
 
 ## Lessons
+- After the first render, the user rejected the word-by-word blur-in captions as unreadable. The fix was a slide-up animation. Fast-changing captions need an entrance of 0.3 s or less, with no blur.
 - Ask when the user names an option number that got cut off (beat 4), and when they hesitate ("wait, let me check").
 - Users often reject a sound by its feel ("soft glide whoosh"). Find which layer they mean, and offer a switch with 4 or 5 alternatives.
 - "Fonts look scattered" means too many typefaces. Fix it with a two-font system and a font library to choose from.

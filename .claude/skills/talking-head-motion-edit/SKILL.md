@@ -45,7 +45,7 @@ When feedback comes in:
 The user's own words count as the brief. When they quote an option number that is ambiguous or cut off, **ask; don't assume.**
 
 ## 3. Rules that always apply (from the user)
-- **Captions:** sit on the chest. They're animated, never touch the frame edges, and keep key words on one line. Every caption gets a soft Gaussian blur for depth.
+- **Captions:** sit on the chest. They're animated, never touch the frame edges, and keep key words on one line. Every caption gets a soft Gaussian shadow behind it for depth. The caption animation is **slide up**, never blur-in, because blur-in reads as unreadable when captions change fast. Check that every caption is fully sharp for most of its time on screen.
 - **Graphics:** below the chest and see-through, using glass or frosted cards. Never cover the face. Pop-ups have a glow.
 - **Text:** shiny two-colour gradients on key words and hero numbers.
 - **Sounds:** soft, low and minimal. One sound per visual event, and never stack two whooshes.

@@ -11,7 +11,7 @@ These are the defaults. Start every new edit from them, and still offer 2–4 al
 
 ## Captions
 - **Style:** C1, the editorial italic stack. Key words are in the complementary font with the gradient; other words are smaller, in the main font.
-- **Animation:** word by word, blurring in.
+- **Animation:** slide up (0.28 s, whole caption at once). **No blur-in animations on captions**: on 7 Dec 2026 the user found word-by-word blur unreadable, because captions change every ~0.5 s and the words never fully sharpen.
 - **Depth:** a soft dark blur, which is a Gaussian drop shadow behind the text. The other options are frost, glow and none.
 - **Placement:** on the chest (about y 300–340 on the 360x640 stage), centred, never touching the edges, with each key-word run kept on one line.
 - **Sound:** no caption pop by default.
