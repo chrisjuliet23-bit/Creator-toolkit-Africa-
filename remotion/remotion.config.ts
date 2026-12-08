@@ -1,7 +1,9 @@
 import {Config} from '@remotion/cli/config';
+import {existsSync} from 'node:fs';
 
-// Use the browser already installed in this environment (no extra download).
-Config.setBrowserExecutable('/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell');
+// In the cloud workspace, reuse the browser that's already installed. On your own computer, Remotion downloads its own.
+const CLOUD_BROWSER = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
+if (existsSync(CLOUD_BROWSER)) Config.setBrowserExecutable(CLOUD_BROWSER);
 // High-quality defaults for Reels/TikTok masters.
 Config.setVideoImageFormat('png');
 Config.setCodec('h264');
