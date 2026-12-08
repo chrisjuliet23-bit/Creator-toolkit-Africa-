@@ -62,6 +62,17 @@ These are the user's own instructions, in order, recorded in their words or clos
 29. "You shouldn't put words in his mouth." Restructuring means the motion, not the script. "Make the motions **flow simultaneously, not to break or be in chunks**. Use **quick keyframes** to make the animation very smooth."
 30. **Save every update and put it in the skill**, including the keyframes and the font. That's this file.
 
+## 8 Dec 2026: voiceover reels (brand ad from a VO + logo)
+- The user can send only a voiceover and a logo and ask for a reel. Listen to the VO (transcribe it) and understand the message first.
+- Draw on every library (motion, fonts, captions, sound) to make it look professional. Ask for anything else you need.
+- Give **4 options for every line** of the VO, with a pick marked. Use quick, smooth keyframes, and build in Remotion.
+- For this kind of edit the user chose:
+  - motion graphics mixed with free-licence stock clips (Mixkit);
+  - fonts matched to the client's logo (for example, Montserrat main + Poppins Italic supporting);
+  - voice plus sound effects only, with no music bed;
+  - an end card with the contact details they provide.
+- Engine: `remotion/src/engine/kit.tsx` (Words, Phr, Clip, Pop, Rise, Wipe, Badge, Arcs, Beat/Out). Preview: one Player page with A–D switches per line.
+
 ## Standing rules (apply to every edit)
 - **Process:** transcribe, then understand the message, then split into beats, then give options per beat (2–4, my pick marked), lock the picks, preview in the player, and render only on approval.
 - **Never change his words.** Don't reorder or rewrite the speaker's script unless the user asks. "Restructure" means the motion and flow.
