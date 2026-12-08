@@ -78,7 +78,15 @@ These are the user's own instructions, in order, recorded in their words or clos
   - Pass the tap into `player.play(e)` so phones allow the sound.
 - **Use the motion graphics library visibly:** build options from the T1–T50 templates and label each with its code.
 
+## 8 Dec 2026: libraries first, always
+> "For every design … anything I tell you to come up with, you need to go to my reference … use the motion graphics library … give me options to pick from … I don't want you to always rebuild … always refer to all my libraries whenever I give you a fresh task … except when you need extra images, then we'll sort it out."
+
 ## Standing rules (apply to every edit)
+- **Libraries first (rule zero):**
+  - every fresh task starts from the user's libraries: motion graphics, T1–T50 templates, captions, text animations, fonts, colours, sounds and past work;
+  - options are built from them and labelled with their codes;
+  - always give options to pick from;
+  - never rebuild from scratch unless something isn't in the libraries (for example, extra images). Agree that with the user first.
 - **Process:** transcribe, then understand the message, then split into beats, then give options per beat (2–4, my pick marked), lock the picks, preview in the player, and render only on approval.
 - **Never change his words.** Don't reorder or rewrite the speaker's script unless the user asks. "Restructure" means the motion and flow.
 - **Captions:**

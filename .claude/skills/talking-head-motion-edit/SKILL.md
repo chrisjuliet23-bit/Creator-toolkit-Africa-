@@ -7,6 +7,20 @@ description: Turn a talking-head Short/Reel (9:16) into a motion-graphics edit i
 
 The system behind the "credit limit" Reel (video 24). It goes from footage to locked options to a final render. Work like a strategist and business partner: give clear steps, be honest, avoid jargon, and **always give options**.
 
+## Rule zero: libraries first, always (the user's rule, 8 Dec 2026)
+For **every** fresh task (a reel, a design, a caption, a title, an end card, anything), start from the user's own libraries. Don't invent or rebuild from scratch.
+1. Open `references/libraries.md` and use what's there:
+   - the motion graphics library and the **T1–T50 motion templates**;
+   - captions C1–C15 and text animations A1–A12;
+   - fonts (N1–N7, F1–F8);
+   - the sound kit;
+   - the house colours, gradients and glow (`house-style.md`);
+   - everything done before (case studies, past edits, `user-directives.md`).
+2. Build every option from those references, and **label each option with its library code** (for example "T45 Phone UI").
+3. **Always give options to pick from** (4 per line or item, one marked as my pick). Never just implement one version.
+4. Only go outside the libraries when something truly isn't there, such as extra images or footage. Then say so and sort it out with the user first.
+5. If a new look gets made, add it to the matching library so it can be reused next time.
+
 ## 0. Before you start
 Read these first. They hold every instruction the user has given.
 - `references/user-directives.md`: every update the user gave, dated, plus the **standing rules**. These override anything else.

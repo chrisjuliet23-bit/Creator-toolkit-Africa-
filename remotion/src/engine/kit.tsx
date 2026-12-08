@@ -1,4 +1,9 @@
 // @ts-nocheck
+// RULE ZERO (the user's rule): before building anything with this kit, start from the user's libraries:
+// motion graphics library + T1-T50 templates, captions C1-C15, text animations A1-A12, fonts, colours and sounds
+// (see .claude/skills/talking-head-motion-edit/references/libraries.md).
+// Recreate the library template, label every option with its code (e.g. "T45 Phone UI"), and always offer options to pick from.
+// Only go outside the libraries for things they don't have (e.g. extra images), and agree that with the user first.
 // Motion kit for fully animated (voiceover-led) reels. Everything is driven by the timeline clock in seconds,
 // so the Player preview and the final render match frame for frame.
 // Keyframe rules (see the skill's references/keyframes.md): quick (6-12 frames), eased, continuous; no blur on letters.
