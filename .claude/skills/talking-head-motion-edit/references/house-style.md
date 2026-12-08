@@ -7,7 +7,7 @@ These are the defaults. Start every new edit from them, and still offer 2–4 al
 - **Complementary (supporting) font:** Playfair Display Italic 700, for key words only.
 - Numbers use Poppins 700.
 - Never add a third font. To vary the look, change the weight or size instead.
-- Other pairs are in the Font library (F1–F8). The user's favourite single fonts are Anton, Playfair Display italic, Bodoni Moda italic, Figtree and Archivo Black.
+- Other pairs are in Font library v2 (N1–N7, see `fonts.md`); v1 (F1–F8) is older. The user's favourite single fonts are Anton, Playfair Display italic, Bodoni Moda italic, Figtree and Archivo Black.
 
 ## Captions
 - **Style:** C1, the editorial italic stack. Key words are in the complementary font with the gradient; other words are smaller, in the main font.

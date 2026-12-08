@@ -1,5 +1,27 @@
 # Keyframes: how smooth motion is made
 
+## The user's direction (8 Dec 2026)
+> "Keyframes are what makes an animation smooth … I want my animation to be very smooth. Understand the different kinds of keyframes and their function."
+> "Make the motions flow simultaneously, not to break or be in chunks. Use quick keyframes to make the animation very smooth."
+
+What that means in practice:
+- **Quick:** most moves take 6–12 frames.
+- **Eased:** never linear on position or scale.
+- **Continuous:** the next motion starts as the last one settles. No dead stops, no hard pops, no blur entrances, and nothing cut off by a scene change.
+
+## Timings used in the engine (Remotion)
+| Element | Keyframes |
+|---|---|
+| Caption word | Eases up 10 px with an ease-out cubic over 0.2 s, starting 1 frame before the word is spoken |
+| Caption line handoff | The outgoing line lifts 12 px and fades with an ease-in cubic over 0.12 s, finishing as the next line's first word lands |
+| Graphic entrances (`up`, `left`, `pop`, `fade`, `stamp`) | 0.3–0.45 s with an ease-out cubic. `pop` springs with a small overshoot (back 1.7). `blur` is now a soft 10 px rise with no blur |
+| Graphic exit (`data-out`) | 0.25 s ease-in-out |
+| Every beat's graphics leaving | The last 10 frames of the beat, ease-in cubic, sliding down 14 px and fading |
+| Scene change | The incoming beat cross-fades over 8 frames, ease-in-out cubic |
+| Zoom punches | At least 0.22 s, with an ease-out or ease-in-out |
+| Counters, bars, rings | Ease-in-out between keyframes, so numbers speed up and settle |
+| Gold shine and glow loops | Driven by the timeline clock (`--gt`), so they never stutter |
+
 A **keyframe** fixes a value (position, scale, opacity, rotation, blur, a count) at a moment in time. The software fills in every frame between two keyframes. This in-between is called **interpolation**. How it fills them in decides whether motion looks smooth or chunky.
 
 ## The kinds of keyframe (interpolation types)

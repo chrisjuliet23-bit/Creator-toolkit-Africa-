@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Font library v2</title>
+<style>
+%%FACE%%
+*{box-sizing:border-box}body{margin:0;background:#f6f5f3;color:#1c1b1d;font:15px/1.55 'Inter',system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:40px 22px 80px}
+h1{font:800 44px/1.05 'Inter';margin:0 0 6px;letter-spacing:-.02em}h1 em{font:400 52px 'Great Vibes';color:#c0392b;font-style:normal}
+h2{font:800 22px 'Inter';margin:40px 0 12px}.lead{color:#5d5a60;max-width:760px;margin:0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:18px}
+.rules div{background:#fff;border:1px solid #e6e3e8;border-radius:14px;padding:12px 14px;font-size:14px}.rules b{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e6e3e8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.spec{background:#1c1b1d;color:#fff;text-align:center;padding:18px 10px 14px}
+.sp-c{font-size:30px;line-height:1.1}.sp-m{font-size:44px;line-height:1;margin:2px 0 6px}.sp-l{font-size:12px;opacity:.75}
+.stage{position:relative;aspect-ratio:9/16;max-height:430px;overflow:hidden;background:#000}
+.stage img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;left:16px;right:16px;top:47%;text-align:center;color:#fff;filter:drop-shadow(0 2px 10px rgba(0,0,0,.7))}
+.cap span{display:block;font-size:17px;letter-spacing:.12em}.cap b{display:block;font-size:40px;line-height:1.05;background:linear-gradient(90deg,#b9832f,#f6d27a,#fff6d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{position:absolute;left:14px;right:14px;bottom:16px;border-radius:16px;padding:10px 14px;color:#fff;background:linear-gradient(135deg,rgba(26,26,30,.9),rgba(60,62,70,.85));border:1px solid rgba(255,255,255,.16);box-shadow:0 0 18px rgba(71,194,138,.4)}
+.num small{font-size:10px;letter-spacing:.14em;opacity:.8;display:block}.num b{font-size:40px;line-height:1.1;color:#47c28a;display:block}
+.num i{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:4px}.num s{display:block;width:20%;height:100%;border-radius:9px;background:#47c28a;text-decoration:none}
+.meta{padding:14px 16px 16px}.code{font:800 16px 'Inter'}.code b{color:#c0392b;margin-right:4px}.from{font-size:12px;color:#7a767d;margin-bottom:8px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13px}dt{color:#7a767d}dd{margin:0}dd span{color:#5d5a60;font-size:12px}
+.use{margin:10px 0 0;font-size:13px;background:#f6f5f3;border-radius:10px;padding:8px 10px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e6e3e8;border-radius:14px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #eee}th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#7a767d}
+</style></head><body><main>
+<h1>Font library <em>v2</em></h1>
+<p class="lead">The pairings from your screenshots, plus the fonts on your list. Each edit uses exactly <b>two fonts</b>: a <b>main font</b> for captions, labels and cards, and a <b>complementary font</b> for one or two key words or hero numbers per scene. Every pair is shown on the real frame with a caption, a key word and the 20% card.</p>
+<div class="rules">
+<div><b>Main font: about 90% of the text</b>Captions, labels, cards, lists. Always a clean sans, so it reads at a glance.</div>
+<div><b>Complementary: 1–2 moments per scene</b>Key words, titles, hero numbers. Script, serif or display.</div>
+<div><b>Scripts never carry captions</b>Script fonts (Tempting, Shadows Into Light) are for one word only. Numbers stay in the main font.</div>
+<div><b>Licences matter</b>The free stand-ins are safe for client work. Paid fonts only if you own the licence. Send me the files and I'll swap them in.</div>
+</div>
+<h2>Pairs (pick one per edit)</h2>
+<div class="grid">
+%%CARDS%%
+</div>
+<h2>Your font list: what each one is and how we use it</h2>
+<table><tr><th>Font</th><th>Type</th><th>Licence</th><th>What I use in renders</th></tr>
+<tr><td>SF Pro</td><td>Sans</td><td>Apple only: licensed for designing Apple apps, not for client videos</td><td>Inter (the closest free match)</td></tr>
+<tr><td>Helvetica</td><td>Sans</td><td>Paid (Monotype)</td><td>Inter, or yours if you own the licence</td></tr>
+<tr><td>Poppins</td><td>Sans</td><td>Free (Google)</td><td>Poppins</td></tr>
+<tr><td>Playfair Display</td><td>Serif. Its italic feels script-like, but it's a high-contrast serif, not a script</td><td>Free (Google)</td><td>Playfair Display</td></tr>
+<tr><td>Tempting</td><td>Script</td><td>Commercial (free for personal use only)</td><td>Great Vibes, or Tempting if you buy the commercial licence</td></tr>
+</table>
+</main></body></html>
