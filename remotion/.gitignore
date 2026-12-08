@@ -1,0 +1,7 @@
+node_modules/
+out/
+# Client footage, audio and renders never go in the public repo
+public/clients/
+*.mp4
+*.mov
+*.wav
