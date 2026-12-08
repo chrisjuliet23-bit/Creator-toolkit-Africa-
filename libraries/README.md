@@ -5,6 +5,7 @@
 | Caption library | 15 caption styles for words on the chest while he talks (C1–C15) | https://claude.ai/artifact/PfS9d2DCaH6R5yi9EoK1nA |
 | Text animation library | 12 title, hook, name-tag and end-card animations (A1–A12) | https://claude.ai/artifact/GwGewUTuxfMEdoByHBJoDA |
 | Sound effects library | 42 soft sounds grouped by job, with play and save buttons | https://claude.ai/artifact/9RY4ny16pjELUEhLuDQhGh |
+| Font library v2 | Pairs from your screenshots (N1–N7) with free stand-ins and licence notes | https://claude.ai/artifact/D4MNKw4SDYHV8KSZNM3q9j |
 | Font library | 8 font pairs (main + complementary), F1–F8, set on his real frame | https://claude.ai/artifact/NNUHjjh8BSfdmZL6vCYJ2i |
 | Final render hub | Credit limit Reel final video + links to everything | https://claude.ai/artifact/HPKMLSjpj7REnbvtX2LmvB |
 | Motion templates (all 50) | Captions, titles, explainers, UI explainers, layouts (T1–T50) | https://claude.ai/artifact/P4RVyvBQqbQPi9BYLBWTLp |

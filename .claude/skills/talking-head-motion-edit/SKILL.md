@@ -57,6 +57,9 @@ The user's own words count as the brief. When they quote an option number that i
   - a right-side gutter for platform buttons
 - **When a beat repeats a graphic idea, reuse its style.** For example, beat 10's score line went inside the same glass card as beat 7, so the story reads as one thread.
 
+## Engine
+Build every new edit in Remotion (`remotion/` in this repo): one continuous timeline, 8-frame cross-fades between scenes, and an exit for every graphic. Animate everything from the frame number. Previews go out as a Remotion Player artifact the user can scrub. The older HTML preview and frame-capture pipeline below is kept for reference only.
+
 ## 4. Final render (only after "render it")
 The render is frame-accurate: the browser draws each frame at time t, so it matches the preview exactly.
 
@@ -99,6 +102,7 @@ Quality checks before delivering:
 
 ## Files
 - `references/house-style.md`: the locked style: fonts, captions, colour, glow, gradient and sound.
+- `references/keyframes.md`: keyframe and interpolation types plus the house smoothness rules. **Read it before animating anything.**
 - `references/libraries.md`: every library, what's in it, its codes and its links.
 - `references/case-study-credit-limit.md`: video 24's beat-by-beat decisions and lessons.
 - `scripts/preview_engine.html`: the preview page and animation engine. The `data-*` attributes are time-driven.
