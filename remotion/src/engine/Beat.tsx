@@ -20,7 +20,7 @@ function decorate(st: HTMLElement) {
 function videoStyle(o: Opt, t: number, m: string): React.CSSProperties {
   let z = 1;
   for (const [a, b2, s, zd] of o.zoom) {
-    if (t >= a && t < b2 + 0.3) z = t < b2 ? 1 + (s - 1) * (zd > 0.2 ? eio : eo)(clamp((t - a) / (zd || 0.14))) : 1 + (s - 1) * (1 - eo(clamp((t - b2) / 0.3)));
+    if (t >= a && t < b2 + 0.3) z = t < b2 ? 1 + (s - 1) * (zd > 0.2 ? eio : eo)(clamp((t - a) / Math.max(zd || 0.22, 0.22))) : 1 + (s - 1) * (1 - eo(clamp((t - b2) / 0.3)));
   }
   if (o.vz) z *= val(pk(o.vz), t);
   const st: React.CSSProperties = {transform: m === 'P' ? undefined : `scale(${z})`};
@@ -74,7 +74,7 @@ export const BeatStage: React.FC<{
         <OffthreadVideo src={src} trimBefore={fromFrame} muted className="vid" style={videoStyle(o, t, m)} />
         <div className={`panel ${panelBg}`} style={{opacity: panelOp}} dangerouslySetInnerHTML={{__html: `${o.bgx || ''}<div class="pz"><div class="pzi">${o.pz || ''}</div></div>`}} />
         <div className="lz" style={layer} dangerouslySetInnerHTML={{__html: o.lz || ''}} />
-        <div className="capt" style={{...layer, visibility: capOff ? 'hidden' : undefined}}><Captions caps={beat.caps} t={t} /></div>
+        <div className="capt" style={{...layer, visibility: capOff ? 'hidden' : undefined}}><Captions phrases={beat.phrases || []} t={t} /></div>
         <div className="fl" style={{opacity: fl}} />
         <div className="fx" dangerouslySetInnerHTML={{__html: o.fx || ''}} />
       </div>

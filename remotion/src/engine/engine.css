@@ -266,7 +266,9 @@ body{--g1:#f6d27a;--g2:#b9832f;--g3:#fff6d6;--glc:rgba(246,210,122,.6)}
 .c7f{display:flex;justify-content:space-between;font:600 11px Figtree;opacity:.75}
 .fp{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.1}.fp small{font-size:11px;color:var(--mu2);font-weight:600}
 /* ===== Remotion additions ===== */
-.root{position:absolute;inset:0;overflow:hidden;background:#000;--fm:Poppins;--fc:"DM Serif Display";--fcs:normal;--fcw:400;--fn:"DM Serif Display";--fnw:400;--cz:.72;--ac:#e0393e;--hl:#ff4b50;--glass:rgba(22,22,24,.62)}
+.root{position:absolute;inset:0;overflow:hidden;background:#000;--fm:Poppins;--fc:"Playfair Display";--fcs:italic;--fcw:700;--fn:Poppins;--fnw:700;--cz:.72;--ac:#e0393e;--hl:#ff4b50;--glass:rgba(22,22,24,.62)}
 /* every CSS animation follows the timeline clock (--gt = seconds), never the wall clock */
 .root *{transition:none!important}
 .root *{animation-play-state:paused!important;animation-delay:calc(var(--gt,0) * -1s)!important}
+
+.capt{min-height:80px}.capt .cw{display:inline-block}

@@ -14,9 +14,9 @@ function prep(root){const L=[];
 function draw(L,t){for(const o of L){const s=o.el.style;let tr='',op=1;
  if(o.in){const [t0,ty]=o.in,p=clamp((t-t0)/DUR[ty]),e=eo(p);
   if(t<t0)op=0;else{if(ty==='pop'){tr=`scale(${.6+.4*bo(p)})`;op=clamp(p*2.5)}else if(ty==='up'){tr=`translateY(${(1-e)*30}px)`;op=e}else if(ty==='down'){tr=`translateY(${-(1-e)*40}px)`;op=e}
-   else if(ty==='left'){tr=`translateX(${-(1-e)*44}px)`;op=e}else if(ty==='right'){tr=`translateX(${(1-e)*44}px)`;op=e}else if(ty==='fade'){op=e}else if(ty==='blur'){op=e;s.filter=`blur(${(1-e)*10}px)`;tr=`translateY(${(1-e)*6}px)`}
-   else if(ty==='stamp'){tr=`scale(${2.2-1.2*e})`;op=clamp(p*3)}else if(ty==='wipe'){s.clipPath=`inset(0 ${(1-e)*100}% 0 0)`}else if(ty==='zoom'){tr=`scale(${1.25-.25*e})`;op=e;s.filter=`blur(${(1-e)*8}px)`}else if(ty==='drop'){tr=`translateY(${-(1-bo(p))*70}px)`;op=clamp(p*3)}}}
- if(o.out!=null&&t>o.out)op*=1-clamp((t-o.out)/.2);
+   else if(ty==='left'){tr=`translateX(${-(1-e)*44}px)`;op=e}else if(ty==='right'){tr=`translateX(${(1-e)*44}px)`;op=e}else if(ty==='fade'){op=e}else if(ty==='blur'){op=e;tr=`translateY(${(1-e)*10}px)`}
+   else if(ty==='stamp'){tr=`scale(${2.2-1.2*e})`;op=clamp(p*3)}else if(ty==='wipe'){s.clipPath=`inset(0 ${(1-e)*100}% 0 0)`}else if(ty==='zoom'){tr=`scale(${1.25-.25*e})`;op=e}else if(ty==='drop'){tr=`translateY(${-(1-bo(p))*70}px)`;op=clamp(p*3)}}}
+ if(o.out!=null&&t>o.out)op*=1-eio(clamp((t-o.out)/.25));
  if(o.shake!=null&&t>o.shake&&t<o.shake+.45){const k=(t-o.shake)/.45;tr+=` translateX(${Math.sin(k*40)*10*(1-k)}px)`}
  if(o.in||o.out!=null){s.opacity=op;s.transform=tr}
  if(o.count){let cv=val(o.count,t);if(o.el.dataset.step){cv=o.count[0][1];for(const [kt,kv] of o.count)if(t>=kt)cv=kv}o.el.textContent=(o.el.dataset.pre||'')+Math.round(cv).toLocaleString('en-US')+(o.el.dataset.suf||'')}

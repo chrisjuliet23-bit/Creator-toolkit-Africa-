@@ -2,16 +2,16 @@
 
 These are the defaults. Start every new edit from them, and still offer 2–4 alternatives for the user to pick from.
 
-## Fonts: F5 "Friendly authority"
+## Fonts: N7 "Friendly premium" (chosen 8 Dec 2026; replaces F5)
 - **Main font:** Poppins, used for captions, labels, cards and lists (about 90% of the text).
-- **Complementary font:** DM Serif Display, used for key words and hero numbers only.
-- Numbers use DM Serif Display.
+- **Complementary (supporting) font:** Playfair Display Italic 700, for key words only.
+- Numbers use Poppins 700.
 - Never add a third font. To vary the look, change the weight or size instead.
 - Other pairs are in the Font library (F1–F8). The user's favourite single fonts are Anton, Playfair Display italic, Bodoni Moda italic, Figtree and Archivo Black.
 
 ## Captions
 - **Style:** C1, the editorial italic stack. Key words are in the complementary font with the gradient; other words are smaller, in the main font.
-- **Animation:** slide up (0.28 s, whole caption at once). **No blur-in animations on captions**: on 7 Dec 2026 the user found word-by-word blur unreadable, because captions change every ~0.5 s and the words never fully sharpen.
+- **Animation:** smooth flow. Each word eases up 10 px over 0.2 s at the moment it's spoken, the line builds in place with no reflow, and the outgoing line lifts away over 0.12 s, finishing exactly as the next line's first word lands. Lines are short: a small lead-in line plus the key words. **No blur-in animations on captions**: on 7 Dec 2026 the user found word-by-word blur unreadable, because captions change every ~0.5 s and the words never fully sharpen.
 - **Depth:** a soft dark blur, which is a Gaussian drop shadow behind the text. The other options are frost, glow and none.
 - **Placement:** on the chest (about y 300–340 on the 360x640 stage), centred, never touching the edges, with each key-word run kept on one line.
 - **Sound:** no caption pop by default.

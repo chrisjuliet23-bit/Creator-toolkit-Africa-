@@ -6,4 +6,4 @@ export type Opt = {
   vz?: string | null; vb?: string | null; sfx?: Sfx[];
 };
 export type Caption = {t: number; w: [string, number][]};
-export type Beat = {id: string; role: string; o: number; opts: Opt[]; caps: Caption[]};
+export type Beat = {id: string; role: string; o: number; opts: Opt[]; caps: Caption[]; phrases?: {w: string; k: number; t: number}[][]};
