@@ -62,22 +62,6 @@ These are the user's own instructions, in order, recorded in their words or clos
 29. "You shouldn't put words in his mouth." Restructuring means the motion, not the script. "Make the motions **flow simultaneously, not to break or be in chunks**. Use **quick keyframes** to make the animation very smooth."
 30. **Save every update and put it in the skill**, including the keyframes and the font. That's this file.
 
-## 8 Dec 2026: voiceover reels (brand ad from a VO + logo)
-- The user can send only a voiceover and a logo and ask for a reel. Listen to the VO (transcribe it) and understand the message first.
-- Draw on every library (motion, fonts, captions, sound) to make it look professional. Ask for anything else you need.
-- Give **4 options for every line** of the VO, with a pick marked. Use quick, smooth keyframes, and build in Remotion.
-- For this kind of edit the user chose:
-  - motion graphics mixed with free-licence stock clips (Mixkit);
-  - fonts matched to the client's logo (for example, Montserrat main + Poppins Italic supporting);
-  - voice plus sound effects only, with no music bed;
-  - an end card with the contact details they provide.
-- Engine: `remotion/src/engine/kit.tsx` (Words, Phr, Clip, Pop, Rise, Wipe, Badge, Arcs, Beat/Out).
-- **Options page layout (the user's rule, 8 Dec):** every line gets its own row of 4 previews, one per option, each playing just that line with the voiceover. Not one shared player with switches.
-  - Each card shows the option letter, my ★ pick, its **motion-library code** (T1–T50), a description and a "Choose" button.
-  - Add a full-reel player that uses the chosen options, and a "Copy my picks" button.
-  - Pass the tap into `player.play(e)` so phones allow the sound.
-- **Use the motion graphics library visibly:** build options from the T1–T50 templates and label each with its code.
-
 ## 8 Dec 2026: libraries first, always
 > "For every design … anything I tell you to come up with, you need to go to my reference … use the motion graphics library … give me options to pick from … I don't want you to always rebuild … always refer to all my libraries whenever I give you a fresh task … except when you need extra images, then we'll sort it out."
 
@@ -116,10 +100,3 @@ These are the user's own instructions, in order, recorded in their words or clos
   - check every scene change frame by frame and at full speed;
   - give a scrubbable player link for review.
 - **Privacy:** client footage, transcripts and renders never go in the public repo.
-
-## 8 Dec 2026: animation over captions (voiceover reels)
-The user's words: "I don't want captions. I want animations to pass the message across… use motion graphics to explain everything that is going on in this video. You can use caption where necessary, but so many captions that you added were not necessary."
-- For voiceover reels and ads, act out each line with animated objects, icons, scenes, UI and diagrams. Don't repeat the voiceover as on-screen text.
-- Text appears only where it is truly needed: logo or brand banner, contact details, CTA button.
-- The animated object set lives in `remotion/src/engine/objects.tsx`: House, Office, Sofa, Tap, Socket, Washer, PaintWall, Calendar, Clock, Person, StressCloud, Toolbox, Shield, Gear, Sparkles, Heart, Bulb, Wrench, PhoneRing, Pin, Magnifier, Gauge, Link. Place them with `<Obj x y size at out>`.
-- Layouts still come from the T-library, and options are still 4 per line.
