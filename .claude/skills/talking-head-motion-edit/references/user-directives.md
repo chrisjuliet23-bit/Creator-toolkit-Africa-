@@ -116,3 +116,10 @@ These are the user's own instructions, in order, recorded in their words or clos
   - check every scene change frame by frame and at full speed;
   - give a scrubbable player link for review.
 - **Privacy:** client footage, transcripts and renders never go in the public repo.
+
+## 8 Dec 2026: animation over captions (voiceover reels)
+The user's words: "I don't want captions. I want animations to pass the message across… use motion graphics to explain everything that is going on in this video. You can use caption where necessary, but so many captions that you added were not necessary."
+- For voiceover reels and ads, act out each line with animated objects, icons, scenes, UI and diagrams. Don't repeat the voiceover as on-screen text.
+- Text appears only where it is truly needed: logo or brand banner, contact details, CTA button.
+- The animated object set lives in `remotion/src/engine/objects.tsx`: House, Office, Sofa, Tap, Socket, Washer, PaintWall, Calendar, Clock, Person, StressCloud, Toolbox, Shield, Gear, Sparkles, Heart, Bulb, Wrench, PhoneRing, Pin, Magnifier, Gauge, Link. Place them with `<Obj x y size at out>`.
+- Layouts still come from the T-library, and options are still 4 per line.
