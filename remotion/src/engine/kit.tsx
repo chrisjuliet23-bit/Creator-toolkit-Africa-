@@ -64,7 +64,7 @@ export const Out = ({children, dy = 14, style = {}}) => {
 
 // ---- footage ----
 export const ClipCtx = createContext({dir: 'clients/clips/'});
-export const Clip = ({name, from, dur, style = {}, pos = '50% 50%', zoom = [1, 1.08], filter = undefined}) => {
+export const Clip = ({name, from, dur, style = {}, pos = '50% 50%', zoom = [1, 1.08], filter = undefined, skip = 0}) => {
   const {dir} = useContext(ClipCtx);
   const t = useT();
   const p = Math.min(Math.max((t - from) / dur, 0), 1);
@@ -72,7 +72,7 @@ export const Clip = ({name, from, dur, style = {}, pos = '50% 50%', zoom = [1, 1
   return (
     <div style={{position: 'absolute', overflow: 'hidden', ...style}}>
       <Sequence from={Math.round(from * FPS)} durationInFrames={Math.round(dur * FPS) + 2} layout="none">
-        <OffthreadVideo src={asset(dir + name + '.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${s})`, filter}} />
+        <OffthreadVideo src={asset(dir + name + '.mp4')} trimBefore={Math.round(skip * FPS) || undefined} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${s})`, filter}} />
       </Sequence>
     </div>
   );
@@ -105,7 +105,7 @@ export const Wipe = ({at, dur = 0.45, dir = 'right', e = eio, style = {}, childr
 
 // ---- words: each word eases up 10px over 0.22s at the moment it is spoken ----
 // k: 's' = supporting font (italic, gradient), 'g' = main font in gradient, 'a' = accent colour, 'w' = white, 'n' = ink
-export const Words = ({ws, size = 24, color = '#fff', align = 'center', lh = 1.14, upper = true, shadow = undefined, gap = 0.26, style = {}}) => {
+export const Words = ({ws, size = 24, color = '#fff', align = 'center', lh = 1.14, upper = true, shadow = undefined, gap = 0.26, ghost = 0, style = {}}) => {
   const t = useT();
   const th = useTheme();
   return (
@@ -114,7 +114,7 @@ export const Words = ({ws, size = 24, color = '#fff', align = 'center', lh = 1.1
         const p = r01(t, w.t - 1 / FPS, w.t - 1 / FPS + 0.22);
         const sup = w.k === 's';
         const st = {
-          display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 10}px)`, marginRight: `${gap}em`,
+          display: 'inline-block', opacity: ghost ? lerp(p, ghost, 1) : p, transform: ghost ? 'none' : `translateY(${(1 - p) * 10}px)`, marginRight: `${gap}em`,
           fontFamily: sup ? th.supp : th.main, fontWeight: sup ? 600 : 800, fontStyle: sup ? 'italic' : 'normal',
           textTransform: sup || !upper ? 'none' : 'uppercase', fontSize: sup ? '1.16em' : '1em', textShadow: shadow, letterSpacing: sup ? 0 : '-0.01em',
         };
@@ -198,4 +198,68 @@ export const Arcs = ({at = 0, c1 = '#13294B', c2 = '#F26B0F', opacity = 1}) => {
       <path d="M380 455 C 290 580, 170 640, 30 660" stroke={c2} strokeWidth={6} {...s(q)} />
     </svg>
   );
+};
+
+// ---- template building blocks (T1-T50 recreations) ----
+// T7/T10/T23/T46: typewriter with a caret. Reveals characters evenly between t0 and t1.
+export const Type = ({text, t0, t1, caret = true, style = {}}) => {
+  const t = useT();
+  const n = Math.round(text.length * r01(t, t0, t1, (x) => x));
+  const blink = caret && t >= t0 - 0.3 && (t < t1 + 0.6) && Math.floor(t * 2.5) % 2 === 0;
+  return <span style={{whiteSpace: 'pre', ...style}}>{text.slice(0, n)}<span style={{opacity: blink ? 1 : 0, fontWeight: 400}}>|</span></span>;
+};
+// T5/T22: track-in (letter spacing closes while it fades in).
+export const Track = ({at, dur = 0.6, from = 0.5, to = 0.02, style = {}, children}) => {
+  const t = useT();
+  const p = r01(t, at, at + dur);
+  return <div style={{opacity: p, letterSpacing: `${lerp(p, from, to)}em`, ...style}}>{children}</div>;
+};
+// T9/T20: letters drop (or rise) in one after another.
+export const Letters = ({text, at, step = 0.045, dur = 0.28, dy = -26, style = {}, letterStyle = {}}) => {
+  const t = useT();
+  return (
+    <div style={style}>
+      {text.split('').map((ch, i) => {
+        const p = r01(t, at + i * step, at + i * step + dur, bk);
+        const o = r01(t, at + i * step, at + i * step + dur * 0.5);
+        return <span key={i} style={{display: 'inline-block', whiteSpace: 'pre', opacity: o, transform: `translateY(${(1 - p) * dy}px)`, ...letterStyle}}>{ch}</span>;
+      })}
+    </div>
+  );
+};
+// T7/T15/T18-T20/T41/T42: slowly drifting mesh gradient (colours a, b, c on a base).
+export const Mesh = ({base = '#0B1A33', a = '#1E3F72', b = '#F26B0F', c = '#13294B', strength = 0.55}) => {
+  const t = useT();
+  const x = 30 + Math.sin(t * 0.35) * 12, y = 25 + Math.cos(t * 0.3) * 10;
+  return <div style={{position: 'absolute', inset: 0, background: `radial-gradient(60% 45% at ${x}% ${y}%, ${a} 0%, transparent 70%), radial-gradient(55% 40% at ${100 - x}% ${100 - y}%, ${b}${Math.round(strength * 255).toString(16).padStart(2, '0')} 0%, transparent 70%), radial-gradient(70% 50% at 50% 60%, ${c} 0%, transparent 80%), ${base}`}} />;
+};
+// T21/T24/T30/T34/T36: warm paper with vignette + fine grain (static, so it never flickers).
+const GRAIN = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
+export const PaperGrain = ({color = '#F3EEE4', vignette = true}) => (
+  <AbsoluteFill style={{background: `${GRAIN}, ${vignette ? 'radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(60,40,20,.16) 100%), ' : ''}${color}`}} />
+);
+// T45/T28: cursor that glides on a curve and clicks.
+export const Cursor = ({path, clicks = [], style = {}}) => {
+  // path: [[t, x, y], ...] keyframes, eased in-out between them
+  const t = useT();
+  let x = path[0][1], y = path[0][2];
+  for (let i = 0; i < path.length - 1; i++) {
+    const [ta, xa, ya] = path[i], [tb, xb, yb] = path[i + 1];
+    if (t >= ta) { const p = r01(t, ta, tb, eio); x = lerp(p, xa, xb); y = lerp(p, ya, yb) - Math.sin(p * Math.PI) * 18; }
+  }
+  const press = clicks.reduce((m, c) => Math.max(m, 1 - Math.abs(t - c) / 0.12), 0);
+  const o = r01(t, path[0][0] - 0.2, path[0][0]);
+  return (
+    <div style={{position: 'absolute', left: x, top: y, opacity: o, transform: `scale(${1 - Math.max(press, 0) * 0.18})`, transformOrigin: '0 0', ...style}}>
+      <svg width={26} height={30} viewBox="0 0 26 30"><path d="M2 2 L2 24 L8 18.5 L12.5 28 L16.5 26 L12 16.8 L20 16.8 Z" fill="#fff" stroke="#13294B" strokeWidth={2} strokeLinejoin="round" /></svg>
+    </div>
+  );
+};
+// Ring that flashes out from a click point.
+export const ClickRing = ({at, x, y, c = '#F26B0F'}) => {
+  const t = useT();
+  const p = r01(t, at, at + 0.45);
+  if (p <= 0 || p >= 1) return null;
+  const r = lerp(p, 4, 30);
+  return <div style={{position: 'absolute', left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: '50%', border: `2px solid ${c}`, opacity: 1 - p}} />;
 };
