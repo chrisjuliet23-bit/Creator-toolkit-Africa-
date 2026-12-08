@@ -5,3 +5,4 @@ public/clients/
 *.mp4
 *.mov
 *.wav
+src/clients/
