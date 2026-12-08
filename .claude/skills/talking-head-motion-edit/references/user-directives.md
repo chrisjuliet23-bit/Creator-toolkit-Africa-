@@ -71,7 +71,12 @@ These are the user's own instructions, in order, recorded in their words or clos
   - fonts matched to the client's logo (for example, Montserrat main + Poppins Italic supporting);
   - voice plus sound effects only, with no music bed;
   - an end card with the contact details they provide.
-- Engine: `remotion/src/engine/kit.tsx` (Words, Phr, Clip, Pop, Rise, Wipe, Badge, Arcs, Beat/Out). Preview: one Player page with A–D switches per line.
+- Engine: `remotion/src/engine/kit.tsx` (Words, Phr, Clip, Pop, Rise, Wipe, Badge, Arcs, Beat/Out).
+- **Options page layout (the user's rule, 8 Dec):** every line gets its own row of 4 previews, one per option, each playing just that line with the voiceover. Not one shared player with switches.
+  - Each card shows the option letter, my ★ pick, its **motion-library code** (T1–T50), a description and a "Choose" button.
+  - Add a full-reel player that uses the chosen options, and a "Copy my picks" button.
+  - Pass the tap into `player.play(e)` so phones allow the sound.
+- **Use the motion graphics library visibly:** build options from the T1–T50 templates and label each with its code.
 
 ## Standing rules (apply to every edit)
 - **Process:** transcribe, then understand the message, then split into beats, then give options per beat (2–4, my pick marked), lock the picks, preview in the player, and render only on approval.
